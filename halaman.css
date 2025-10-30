@@ -1,0 +1,273 @@
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #0d0d0d;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #d68305;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #d68305;
+}
+
+.btn {
+  background: linear-gradient(90deg, #d68305, rgb(222, 171, 17));
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+
+#hero-text {
+  display: inline-block;
+  position: relative;
+  font-family: "Inter", sans-serif;
+  font-size: 50px;
+  font-weight: 500;
+  font-weight: bold;
+  letter-spacing: -1px;
+  color: #000;
+  white-space: pre-wrap;
+  max-width: 100%;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  width: 600px;
+  height: 180px;
+}
+
+/* cursor */
+#hero-text::after {
+  content: "";
+  position: relative;
+  display: inline-block;
+  right: -3px;
+  top: 0;
+  height: 1em;
+  width: 1.2px;
+  background: rgba(0, 0, 0, 0.9);
+  animation: blink 2s steps(1, start) infinite;
+  border-radius: 1px;
+  transform: none;
+  vertical-align: middle;
+}
+
+/* smooth blink */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  color: #000;
+  border-radius: 20px;
+  padding: 50px 60px;
+  width: 900px; /* fix ukuran lebar biar gak melar */
+  height: auto;
+  display: block; /* ubah dari flex ke block */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  transform: translateY(100px);
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  color: #000;
+  border-radius: 20px;
+  padding: 40px 60px;
+  max-width: 850px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateY(120px);
+}
+
+.hero-content h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #333;
+  width: 60%;
+}
+
+/* pindahin tombol ke pojok kanan bawah box */
+.hero-content .cta {
+  position: absolute;
+  bottom: 25px;
+  right: 35px;
+  height: 50px;
+  width: 180px;
+  font-weight: bold;
+  font-size: 20px;
+  background: linear-gradient(90deg, #d68305, rgb(222, 171, 17));
+  color: #000;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.hero-content .cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(222, 171, 17, 0.4);
+}
+
+/* Slideshow background */
+.slideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.slide.active {
+  opacity: 0.35;
+  filter: brightness(0.7);
+}
+
+.poster-strip {
+  position: absolute;
+  bottom: 30px; /* naik ke tengah */
+  left: 0;
+  width: -150%;
+  height: -5px; /* lebih tinggi */
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  animation: movePosters 40s linear infinite; /* lebih lambat */
+  z-index: 1;
+  opacity: 0.9;
+  overflow-x: auto;
+  overflow: hidden;
+}
+
+.poster::-webkit-scrollbar {
+  display: none;
+}
+
+.poster-strip:hover {
+  animation-play-state: running;
+}
+
+.poster {
+  flex: 0 0 auto;
+  width: 400px; /* diperbesar */
+  height: 620px;
+  padding-right: 400px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.poster:hover {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes movePosters {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
